@@ -1,0 +1,46 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": { "major": 3, "minor": 25, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "vs2022",
+      "displayName": "Visual Studio 2022 (x64, full app)",
+      "description": "Desktop app and headless tool with MSVC. Downloads JUCE on first configure.",
+      "generator": "Visual Studio 17 2022",
+      "architecture": "x64",
+      "binaryDir": "${sourceDir}/build",
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows" }
+    },
+    {
+      "name": "vs2022-core",
+      "displayName": "Visual Studio 2022 (x64, core + headless only)",
+      "description": "Fast build without JUCE: simulation core and dieselsim_headless.",
+      "generator": "Visual Studio 17 2022",
+      "architecture": "x64",
+      "binaryDir": "${sourceDir}/build-core",
+      "cacheVariables": { "DIESELSIM_BUILD_APP": "OFF" },
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows" }
+    },
+    {
+      "name": "ninja-core",
+      "displayName": "Ninja (core + headless only, Linux/macOS)",
+      "description": "Core and headless tool with the system compiler, Debug.",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build-ninja-core",
+      "cacheVariables": {
+        "DIESELSIM_BUILD_APP": "OFF",
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      },
+      "condition": { "type": "notEquals", "lhs": "${hostSystemName}", "rhs": "Windows" }
+    }
+  ],
+  "buildPresets": [
+    { "name": "debug", "displayName": "Debug (app)", "configurePreset": "vs2022", "configuration": "Debug", "targets": ["DieselSim"] },
+    { "name": "release", "displayName": "Release (app)", "configurePreset": "vs2022", "configuration": "Release", "targets": ["DieselSim"] },
+    { "name": "headless-debug", "displayName": "Debug (headless tool)", "configurePreset": "vs2022", "configuration": "Debug", "targets": ["dieselsim_headless"] },
+    { "name": "core-debug", "displayName": "Debug (core only)", "configurePreset": "vs2022-core", "configuration": "Debug" },
+    { "name": "core-release", "displayName": "Release (core only)", "configurePreset": "vs2022-core", "configuration": "Release" },
+    { "name": "ninja-core", "displayName": "Debug (core only, Ninja)", "configurePreset": "ninja-core" }
+  ]
+}

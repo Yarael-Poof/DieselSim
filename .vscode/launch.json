@@ -1,0 +1,60 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug DieselSim",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/DieselSim_artefacts/Debug/DieselSim.exe",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "console": "internalConsole",
+      "preLaunchTask": "Build DieselSim (Debug)"
+    },
+    {
+      "name": "Debug DieselSim (autostart)",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/DieselSim_artefacts/Debug/DieselSim.exe",
+      "args": ["--autostart", "--engine=${input:engine}", "--volume=0.5"],
+      "cwd": "${workspaceFolder}",
+      "console": "internalConsole",
+      "preLaunchTask": "Build DieselSim (Debug)"
+    },
+    {
+      "name": "Debug headless tool",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/Debug/dieselsim_headless.exe",
+      "args": ["${input:headlessCommand}", "--engine=${input:engine}"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "preLaunchTask": "Build headless tool (Debug)"
+    },
+    {
+      "name": "Debug CMake Tools target",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "program": "${command:cmake.launchTargetPath}",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "engine",
+      "type": "pickString",
+      "description": "Engine",
+      "options": ["vw_20tdi_140", "volvo_d5_185"],
+      "default": "vw_20tdi_140"
+    },
+    {
+      "id": "headlessCommand",
+      "type": "pickString",
+      "description": "Headless command",
+      "options": ["table", "sweep"],
+      "default": "table"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "CMake: configure",
+      "type": "shell",
+      "command": "cmake",
+      "args": ["--preset", "vs2022"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Build DieselSim (Debug)",
+      "type": "shell",
+      "command": "cmake",
+      "args": ["--build", "--preset", "debug", "--parallel"],
+      "dependsOn": "CMake: configure",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": ["$msCompile"]
+    },
+    {
+      "label": "Build DieselSim (Release)",
+      "type": "shell",
+      "command": "cmake",
+      "args": ["--build", "--preset", "release", "--parallel"],
+      "dependsOn": "CMake: configure",
+      "group": "build",
+      "problemMatcher": ["$msCompile"]
+    },
+    {
+      "label": "Build headless tool (Debug)",
+      "type": "shell",
+      "command": "cmake",
+      "args": ["--build", "--preset", "headless-debug", "--parallel"],
+      "dependsOn": "CMake: configure",
+      "group": "build",
+      "problemMatcher": ["$msCompile"]
+    },
+    {
+      "label": "Run DieselSim (Release)",
+      "type": "process",
+      "command": "${workspaceFolder}/build/DieselSim_artefacts/Release/DieselSim.exe",
+      "dependsOn": "Build DieselSim (Release)",
+      "problemMatcher": []
+    },
+    {
+      "label": "Headless: full-load table",
+      "type": "process",
+      "command": "${workspaceFolder}/build/Debug/dieselsim_headless.exe",
+      "args": ["table"],
+      "dependsOn": "Build headless tool (Debug)",
+      "problemMatcher": []
+    },
+    {
+      "label": "Clean",
+      "type": "shell",
+      "command": "cmake",
+      "args": ["--build", "--preset", "debug", "--target", "clean"],
+      "problemMatcher": []
+    }
+  ]
+}
