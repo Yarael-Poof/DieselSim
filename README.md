@@ -13,6 +13,15 @@ cmake --build build --config Release --target DieselSim
 .\build\DieselSim_artefacts\Release\DieselSim.exe
 ```
 
+### VS Code
+
+Open the folder in VS Code and install the recommended extensions (C/C++ and CMake Tools). Then:
+- **Ctrl+Shift+B** builds the app in Debug (configures with the `vs2022` preset first).
+- **F5** with *Debug DieselSim* builds and starts it under the debugger. *Debug DieselSim (autostart)* asks for an engine and cranks it straight away; *Debug headless tool* runs `table` or `sweep`.
+- Other tasks (Release build, headless table, clean) are under **Terminal > Run Task**.
+
+The presets live in `CMakePresets.json` (`vs2022`, `vs2022-core`, and `ninja-core` for Linux/macOS), so the CMake Tools status bar and the command line use the same settings.
+
 Command-line options: `--autostart` (ignition on and crank), `--engine=N|id` (0 or `vw_20tdi_140`, 1 or `volvo_d5_185`), `--volume=0.5`, `--tab=N` (0 Maps, 1 Parameters, 2 Mixer, 3 Dyno).
 
 ## Using it
